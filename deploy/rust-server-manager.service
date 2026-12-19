@@ -1,0 +1,22 @@
+# systemd unit – copy to /etc/systemd/system/, adjust User/paths, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now rust-server-manager
+[Unit]
+Description=Rust Server Manager
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=rust
+WorkingDirectory=/opt/rust-server-manager
+Environment=RSM_PORT=8080
+Environment=RSM_DATA_DIR=/opt/rust-server-manager/data
+ExecStart=/usr/bin/node server/dist/index.js
+Restart=on-failure
+# The panel stops every game server cleanly (saving worlds) on SIGTERM.
+KillSignal=SIGTERM
+TimeoutStopSec=180
+LimitNOFILE=100000
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+node_modules/
+server/dist/
+web/dist/
+data/
+data-demo/
+*.log
+.DS_Store
